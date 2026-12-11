@@ -62,17 +62,19 @@ class PaymentFlowTests(TestCase):
         )
 
     def test_detail_shows_placeholder_price_without_buy_button(self):
-        resp = self.client.get(reverse('product_detail', args=[self.placeholder.pk]))
+        # V0.16.0：英文页在 /en/ 前缀下（语言由 URL 决定，不再靠默认分支）
+        pk = self.placeholder.pk
+        resp = self.client.get(f'/en/products/{pk}/')
         # 汲取版：防拍价（99999）不再展示数字，改为「价格面议」+ 询价入口
-        # 测试客户端默认无 lang cookie → 走英文分支（Price on request）
         self.assertNotContains(resp, '99,999')
         self.assertContains(resp, 'Price on request')
-        self.assertNotContains(resp, reverse('payment_start', args=[self.placeholder.pk]))
-        self.assertContains(resp, reverse('contact'))
+        self.assertNotContains(resp, f'/en/pay/{pk}/')
+        self.assertContains(resp, '/en/contact/')
 
     def test_detail_shows_order_button_for_priced_product(self):
-        resp = self.client.get(reverse('product_detail', args=[self.product.pk]))
-        self.assertContains(resp, reverse('payment_start', args=[self.product.pk]))
+        pk = self.product.pk
+        resp = self.client.get(f'/en/products/{pk}/')
+        self.assertContains(resp, f'/en/pay/{pk}/')
         self.assertContains(resp, '$268.00')
         self.assertContains(resp, 'bank transfer')
 
@@ -164,7 +166,7 @@ class PaymentModeTests(TestCase):
         cfg.online_enabled = False
         cfg.offline_enabled = False
         cfg.save()
-        resp = self.client.get(reverse('payment_start', args=[self.product.pk]))
+        resp = self.client.get(f'/en/pay/{self.product.pk}/')
         self.assertContains(resp, 'Online ordering is not open')
         # 不再显示提交按钮，改为联系入口
         self.assertNotContains(resp, 'Place order')
@@ -311,12 +313,14 @@ class PriceVisibilityTests(TestCase):
 
     def test_hidden_prices_on_detail_and_list(self):
         self._hide()
-        detail = self.client.get(reverse('product_detail', args=[self.product.pk]))
+        pk = self.product.pk
+        # V0.16.0：英文文案在 /en/ 前缀下（默认语言改为中文）
+        detail = self.client.get(f'/en/products/{pk}/')
         self.assertNotContains(detail, '$88.00')
-        self.assertNotContains(detail, reverse('payment_start', args=[self.product.pk]))
+        self.assertNotContains(detail, f'/en/pay/{pk}/')
         self.assertContains(detail, 'Request a quote')
 
-        listing = self.client.get(reverse('product_list'))
+        listing = self.client.get('/en/products/')
         self.assertNotContains(listing, '$88.00')
         self.assertContains(listing, 'Price on request')
 

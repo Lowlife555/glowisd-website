@@ -1,18 +1,21 @@
-"""模板上下文：语言（cookie lang 优先，缺省按 Accept-Language）+ 站点设置单例。"""
+"""模板上下文：语言（由 URL 前缀决定）+ 站点设置单例 + 页面级 SEO。"""
+from django.conf import settings
+from django.utils import translation
 
 
 def get_lang(request):
-    """语言：cookie lang（zh/en/ar）优先，其次 Accept-Language（含 ar 则阿语），最后英文。"""
-    lang = request.COOKIES.get('lang', '')
-    if lang not in ('zh', 'en', 'ar'):
-        accept = (request.META.get('HTTP_ACCEPT_LANGUAGE') or '').lower()
-        if 'ar' in accept:
-            lang = 'ar'
-        elif 'zh' in accept:
-            lang = 'zh'
-        else:
-            lang = 'en'
-    return lang
+    """语言归一化：URL 前缀激活的 Django 语言 → 模板用的 zh / en / ar。
+
+    V0.16.0 起语言由 URL 决定（/ 中文、/en/ 英文、/ar/ 阿语），
+    不再读 cookie / Accept-Language —— 否则同一 URL 会返回三种内容，
+    搜索引擎无法分别收录。cookie 只在「首次访问跳转」时作为用户偏好记忆。
+    """
+    code = (translation.get_language() or settings.LANGUAGE_CODE).lower()
+    if code.startswith('ar'):
+        return 'ar'
+    if code.startswith('en'):
+        return 'en'
+    return 'zh'
 
 
 def is_bot(request):
@@ -66,6 +69,42 @@ def pricing_flags(request):
     """向前台模板提供 show_prices：后台「收款设置 → 前台显示价格」一键开关（V0.11.0）。"""
     from payments.models import PaymentSettings
     return {'show_prices': PaymentSettings.prices_visible()}
+
+
+def seo(request):
+    """页面级 SEO：canonical、hreflang 三语互指、og:*、每页唯一的 title/description。
+
+    产品详情页从 URL 取 pk 查产品名与描述（整页缓存会吸收这次查询）。
+    """
+    from .seo import canonical_url, language_links, page_seo
+
+    lang = get_lang(request)
+    match = getattr(request, 'resolver_match', None)
+    url_name = match.url_name if match else ''
+
+    product = None
+    if url_name == 'product_detail':
+        from products.models import Product
+        pk = (match.kwargs or {}).get('pk')
+        product = Product.objects.filter(pk=pk).only(
+            'part_name', 'part_name_en', 'part_name_ar', 'sku',
+            'description', 'description_en', 'description_ar'
+        ).first()
+        page = 'product'
+    elif url_name in ('home', 'product_list', 'factory', 'custom', 'contact'):
+        page = url_name
+    else:
+        page = 'home'
+
+    ctx = page_seo(request, lang, page, product)
+    links, x_default = language_links(request, lang)
+    ctx.update({
+        'hreflang_links': links,
+        'x_default_url': x_default,
+        'canonical_url': canonical_url(request),
+        'og_locale': {'zh': 'zh_CN', 'en': 'en_US', 'ar': 'ar_SA'}[lang],
+    })
+    return ctx
 
 
 def nav_categories(request):

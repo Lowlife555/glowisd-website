@@ -1,6 +1,15 @@
 # CHANGELOG
 
-Glowisd 官网版本历史（V0.1.0–V0.14.3，按日期倒序）。版本规则：`Va.b.c` 十进制递增（a=重构、b=新功能、c=修复），每次需求变更或修复必升版本。
+Glowisd 官网版本历史（V0.1.0–V0.16.0，按日期倒序）。版本规则：`Va.b.c` 十进制递增（a=重构、b=新功能、c=修复），每次需求变更或修复必升版本。
+
+## V0.16.0（2026-12-11）
+
+- **三语独立 URL（P0，SEO 根因修复）**：改动前语言靠 cookie / `Accept-Language` 协商，同一 URL 返回三种内容；Googlebot 不带该请求头 → 只抓到英文版，**中文与阿语内容在搜索结果里等于不存在**。现在 `/` 中文、`/en/` 英文、`/ar/` 阿语，各自 canonical 指向自己；`/en/`、`/ar/` 出现在 sitemap 与导航里
+- **hreflang + sitemap alternates**：每页输出 `zh-Hans / en / ar / x-default` 四条 alternate；sitemap 由 `django.contrib.sitemaps` 改为自建（187 个逻辑页 × 3 语言 = 561 条 URL，每条带 4 条 `xhtml:link`）
+- **首访跳转而非内容协商**：英文/阿语浏览器首次访问 `/` 时 302 到对应前缀（保留原体验），已选过语言的访客（`lang_chosen=1`）不再跳转；语言切换器改为跳转到对应前缀，不再写 cookie 刷新
+- **每页唯一 description + og 标签（P1/P2）**：`core/seo.py` 集中维护六类页面的三语 title/description（产品详情页取产品自身字段）；补 `og:type/title/description/url/image`、`canonical`、`twitter:card`，修掉 JSON-LD 里写死的 `https://glowisd.com`
+- **`Vary: Accept-Language, Cookie`**：页面确实随 cookie（语言弹窗）变化，不声明会让 nginx/CDN/搜索快照串味；请求结束复位语言，避免 `reverse()` 带着上个访客的语言生成 `/en/en/…`
+- **测试**：113 条全绿（新增 `core/tests_seo.py` 10 条护栏：前缀、hreflang、canonical、首访跳转、Vary、sitemap alternates）
 
 ## V0.15.4（2026-12-11）
 

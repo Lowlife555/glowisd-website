@@ -40,7 +40,7 @@ _load_dotenv(BASE_DIR / '.env')
 
 # 站点版本：cache busting 用（静态/媒体资源 URL 加 ?v=<版本>，升版本后全设备立即可见）
 # 版本规则见 glowisd-versioning skill；每次升版本必须同步此常量。
-SITE_VERSION = '0.15.4'
+SITE_VERSION = '0.16.0'
 
 
 # Quick-start development settings - unsuitable for production
@@ -90,6 +90,12 @@ MIDDLEWARE = [
     # 并移除原 clickjacking 中间件（由本中间件 + CSP frame-ancestors 'none' 双重防护）。
     'core.middleware.SecurityHeadersMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # 语言前缀路由（V0.16.0）：URL 决定语言 —— / = 中文，/en/ 英文，/ar/ 阿语。
+    # LocaleMiddleware 负责按路径前缀激活语言；LanguageRoutingMiddleware 在无前缀时
+    # 强制回默认中文（不再按 Accept-Language 协商），并把首次访客重定向到对应前缀，
+    # 从而保证「一个 URL 只有一种语言」，搜索引擎才能分别收录三种语言。
+    'django.middleware.locale.LocaleMiddleware',
+    'core.middleware.LanguageRoutingMiddleware',
     # 后台登录限流 + 首登强制改密：注册在 Session 之后、Authentication 之前（任务书要求）。
     'core.middleware.LoginRateLimitMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -161,6 +167,7 @@ TEMPLATES = [
                 'core.context_processors.site_images',
                 'core.context_processors.pricing_flags',
                 'core.context_processors.nav_categories',
+                'core.context_processors.seo',
             ],
         },
     },
@@ -206,6 +213,14 @@ AUTH_PASSWORD_VALIDATORS = [
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
 LANGUAGE_CODE = 'zh-hans'
+
+# 三语站点：默认语言（zh-hans）不带前缀，其余语言走 /en/ 与 /ar/ 前缀。
+# 模板里的 lang 变量仍归一化为 zh / en / ar（见 core.context_processors.get_lang）。
+LANGUAGES = [
+    ('zh-hans', '简体中文'),
+    ('en', 'English'),
+    ('ar', 'العربية'),
+]
 
 TIME_ZONE = 'Asia/Shanghai'
 

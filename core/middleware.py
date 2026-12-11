@@ -26,6 +26,8 @@ from django.conf import settings
 from django.core.cache import cache
 from django.http import HttpResponse, HttpResponseForbidden, HttpResponseRedirect
 from django.urls import reverse
+from django.utils import translation
+from django.utils.cache import patch_vary_headers
 
 # 登录失败计数窗口与封禁时长（秒）
 FAIL_WINDOW = 300        # 5 分钟失败计数窗口
@@ -170,6 +172,84 @@ class LoginRateLimitMiddleware:
         ):
             profile.must_change_password = False
             profile.save(update_fields=['must_change_password'])
+
+class LanguageRoutingMiddleware:
+    """URL 决定语言（V0.16.0 三语独立 URL）。
+
+    规则：
+    - ``/`` 永远是中文（zh-hans），``/en/…`` 英文，``/ar/…`` 阿语；
+    - 无前缀路径**不再**按 Accept-Language 协商语言，否则同一 URL 会返回三种内容，
+      搜索引擎只能收录其中一种（这正是改动前中文/阿语在 Google 里查不到的原因）；
+    - 首次访客（没有 lang_chosen cookie）如果是英文/阿语浏览器，302 到对应前缀，
+      保留「阿语客户打开就是阿语」的体验，但不污染搜索结果；
+    - 响应统一补 ``Vary: Accept-Language, Cookie``：页面确实随 cookie（语言弹窗）
+      变化，不声明会让 nginx/CDN/搜索快照串味。
+    """
+
+    #: 带语言前缀的路径不参与「首次访问重定向」，避免自循环
+    EXEMPT_PREFIXES = (
+        '/admin/', '/static/', '/media/', '/sitemap', '/robots.txt',
+        '/favicon.ico', '/pay/webhook/',
+    )
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        path = request.path_info
+        prefixed = None
+        for code in ('en', 'ar'):
+            if path == '/' + code or path.startswith('/' + code + '/'):
+                prefixed = code
+                break
+
+        if prefixed is None:
+            # 无前缀 = 默认中文（撤销 LocaleMiddleware 依据 cookie/Accept-Language 的激活结果）
+            translation.activate(settings.LANGUAGE_CODE)
+            redirect = self._first_visit_redirect(request)
+            if redirect is not None:
+                translation.deactivate()
+                return redirect
+
+        try:
+            response = self.get_response(request)
+        finally:
+            # 语言是线程局部状态：本请求结束后复位，否则后续请求/测试里的
+            # reverse() 会带着上一个访客的语言生成 URL（表现为 /en/en/...）
+            translation.deactivate()
+        patch_vary_headers(response, ('Accept-Language', 'Cookie'))
+        return response
+
+    def _first_visit_redirect(self, request):
+        """首次访客 + 英文/阿语浏览器 → 跳到带前缀的同一页面（302，不缓存错语言）。"""
+        if request.method not in ('GET', 'HEAD'):
+            return None
+        if request.COOKIES.get('lang_chosen') == '1':
+            return None
+        path = request.path_info
+        for prefix in self.EXEMPT_PREFIXES:
+            if path.startswith(prefix):
+                return None
+
+        code = request.COOKIES.get('lang')
+        if code not in ('en', 'ar'):
+            accept = (request.META.get('HTTP_ACCEPT_LANGUAGE') or '').lower()
+            primary = accept.split(',')[0].strip()
+            if primary.startswith('ar'):
+                code = 'ar'
+            elif primary.startswith('en'):
+                code = 'en'
+            else:
+                code = ''
+        if code not in ('en', 'ar'):
+            return None
+
+        query = request.META.get('QUERY_STRING', '')
+        target = '/%s%s' % (code, path)
+        if query:
+            target += '?' + query
+        return HttpResponseRedirect(target)
+
 
 class AnonymousPageCacheMiddleware:
     """匿名 GET 页面整页缓存（浅层缓存），给 2 核 2G 服务器扛并发。

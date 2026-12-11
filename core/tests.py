@@ -47,10 +47,10 @@ class FrontendPagesTests(TestCase):
                 self.assertEqual(resp.status_code, 200, f'{url} 应返回 200')
 
     def test_five_pages_en(self):
-        self.client.cookies['lang'] = 'en'
+        # V0.16.0：语言由 URL 前缀决定，英文页在 /en/ 下（不再用 cookie 切换）
         urls = [
-            '/', '/products/', f'/products/{self.product.pk}/',
-            '/factory/', '/custom/', '/contact/',
+            '/en/', '/en/products/', f'/en/products/{self.product.pk}/',
+            '/en/factory/', '/en/custom/', '/en/contact/',
         ]
         for url in urls:
             with self.subTest(url=url):
@@ -58,13 +58,11 @@ class FrontendPagesTests(TestCase):
                 self.assertEqual(resp.status_code, 200, f'{url} 应返回 200')
 
     def test_bilingual_rendering(self):
-        self.client.cookies['lang'] = 'zh'
         zh_home = self.client.get('/').content.decode('utf-8')
         self.assertIn('产品', zh_home)
         self.assertIn('保留所有权利', zh_home)
 
-        self.client.cookies['lang'] = 'en'
-        en_home = self.client.get('/').content.decode('utf-8')
+        en_home = self.client.get('/en/').content.decode('utf-8')
         self.assertIn('Products', en_home)
         self.assertIn('All rights reserved', en_home)
 
@@ -387,8 +385,8 @@ class ArabicAndLangModalTests(TestCase):
     """V0.9.0 三语：阿语切换、首次语言弹窗、分类封面兜底、翻译服务降级。"""
 
     def test_arabic_cookie_renders_arabic(self):
-        self.client.cookies['lang'] = 'ar'
-        resp = self.client.get('/')
+        # V0.16.0：阿语在 /ar/ 前缀下（URL 决定语言）
+        resp = self.client.get('/ar/')
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'الرئيسية')          # 导航首页
         self.assertContains(resp, 'dir="rtl"')         # RTL 方向
@@ -733,7 +731,6 @@ class FactoryPhotoSectionTests(TestCase):
         self._override.enable()
         self.addCleanup(self._override.disable)
         self.addCleanup(shutil.rmtree, self.tmpdir, True)
-        self.client.cookies['lang'] = 'en'
         self.client.cookies['lang_chosen'] = '1'
 
         buf = BytesIO()
@@ -745,7 +742,7 @@ class FactoryPhotoSectionTests(TestCase):
         from core.models import SiteImage
 
         SiteImage.objects.all().delete()
-        html = self.client.get('/factory/').content.decode('utf-8')
+        html = self.client.get('/en/factory/').content.decode('utf-8')
         self.assertNotIn('Inside the Workshop', html)
         self.assertNotIn('replace with real workshop photos', html)
         self.assertNotIn('车间一瞥', html)
@@ -754,7 +751,7 @@ class FactoryPhotoSectionTests(TestCase):
         self.assertEqual(html.count('flow__step'), 6)
 
     def test_section_visible_and_todo_gone_with_photo(self):
-        html = self.client.get('/factory/').content.decode('utf-8')
+        html = self.client.get('/en/factory/').content.decode('utf-8')
         self.assertIn('Inside the Workshop', html)
         self.assertIn('Four stages under one roof', html)   # 新的正面文案
         self.assertNotIn('replace with real workshop photos', html)
@@ -935,9 +932,9 @@ class PageCacheMiddlewareTests(TestCase):
         from django.test import override_settings
 
         with override_settings(PAGE_CACHE_SECONDS=60, DEBUG=False):
-            zh = self.client.get('/factory/', HTTP_COOKIE='lang=zh; lang_chosen=1')
-            ar = self.client.get('/factory/', HTTP_COOKIE='lang=ar; lang_chosen=1')
-        # 语言不同 → 不能互相命中
+            zh = self.client.get('/factory/', HTTP_COOKIE='lang_chosen=1')
+            ar = self.client.get('/ar/factory/', HTTP_COOKIE='lang_chosen=1')
+        # 语言不同 → 不能互相命中（V0.16.0：语言由 URL 决定）
         self.assertEqual(zh.headers.get('X-Page-Cache'), 'MISS')
         self.assertEqual(ar.headers.get('X-Page-Cache'), 'MISS')
 

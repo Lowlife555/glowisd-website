@@ -101,9 +101,16 @@ def home(request):
     })
 
 
+def sitemap_xml(request):
+    """sitemap.xml：三语各一份 URL + hreflang alternates（详见 core/sitemaps.py）。"""
+    from .sitemaps import build_sitemap_xml
+
+    return HttpResponse(build_sitemap_xml(request), content_type='application/xml')
+
+
 def robots(request):
     """robots.txt：允许全部爬虫 + 声明 Sitemap 地址（SEO 收录入口）。"""
-    sitemap_url = request.build_absolute_uri(reverse('django.contrib.sitemaps.views.sitemap'))
+    sitemap_url = request.build_absolute_uri(reverse('sitemap'))
     content = 'User-agent: *\nAllow: /\nSitemap: %s\n' % sitemap_url
     return HttpResponse(content, content_type='text/plain')
 

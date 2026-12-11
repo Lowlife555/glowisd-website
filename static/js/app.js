@@ -14,12 +14,26 @@
   var current = document.documentElement.getAttribute('lang') || 'zh';
   var LANGS = [['zh', '中'], ['en', 'EN'], ['ar', 'عربي']];
 
+  /* 语言由 URL 决定（V0.16.0）：/ 中文、/en/ 英文、/ar/ 阿语。
+     切换 = 跳到同一页面的对应语言地址，不再靠 cookie 刷新（那样同一 URL 会返回三种内容，
+     搜索引擎无法分别收录）。cookie 仍写入，用于「下次首访重定向」的记忆。 */
+  function langPath(code) {
+    var path = window.location.pathname;
+    var stripped = path.replace(/^\/(en|ar)(?=\/|$)/, '');
+    if (!stripped) stripped = '/';
+    if (code === 'zh') return stripped + window.location.search;
+    return '/' + code + (stripped === '/' ? '/' : stripped) + window.location.search;
+  }
+
   function setLang(code) {
     if (code === current) return;
     document.cookie = 'lang=' + code + '; path=/; max-age=31536000; SameSite=Lax';
     document.cookie = 'lang_chosen=1; path=/; max-age=31536000; SameSite=Lax';
-    window.location.reload();
+    window.location.href = langPath(code);
   }
+
+  /* 供下方「首访弹窗」IIFE 复用（两个 IIFE 各自独立作用域） */
+  window.GLOWISD_LANG_PATH = langPath;
 
   Array.prototype.forEach.call(els, function (el) {
     el.classList.add('lang-switch');
@@ -51,12 +65,15 @@
   var langModal = document.getElementById('lang-modal');
   if (langModal) {
     var chooseLang = function (l) {
+      document.cookie = 'lang_chosen=1; path=/; max-age=31536000; SameSite=Lax';
       if (l) {
         document.cookie = 'lang=' + l + '; path=/; max-age=31536000; SameSite=Lax';
       }
-      document.cookie = 'lang_chosen=1; path=/; max-age=31536000; SameSite=Lax';
       langModal.classList.add('is-closing');
-      setTimeout(function () { window.location.reload(); }, 160);
+      var toLang = window.GLOWISD_LANG_PATH;
+      var target = l && toLang ? toLang(l)
+        : window.location.pathname + window.location.search;
+      setTimeout(function () { window.location.href = target; }, 160);
     };
     langModal.querySelectorAll('[data-pick-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () { chooseLang(btn.getAttribute('data-pick-lang')); });
