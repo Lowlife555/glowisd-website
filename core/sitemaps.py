@@ -11,6 +11,7 @@
 """
 from xml.sax.saxutils import escape
 
+from django.conf import settings
 from django.urls import reverse
 from django.utils import translation
 
@@ -59,7 +60,8 @@ def _alternates(origin, paths):
 
 
 def build_sitemap_xml(request):
-    origin = request.build_absolute_uri('/').rstrip('/')
+    # 用 SITE_BASE_URL 而不是 request host：健康检查/内网访问不会污染 sitemap
+    origin = settings.SITE_BASE_URL.rstrip('/')
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'

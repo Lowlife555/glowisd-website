@@ -2,6 +2,11 @@
 
 Glowisd 官网版本历史（V0.1.0–V0.16.0，按日期倒序）。版本规则：`Va.b.c` 十进制递增（a=重构、b=新功能、c=修复），每次需求变更或修复必升版本。
 
+## V0.16.1（2026-12-11）
+
+- **修复：canonical/hreflang/og:url/sitemap 不再取 `request.get_host()`**。V0.16.0 上线后实测首页 canonical 变成 `http://127.0.0.1:8080/` —— 部署脚本第 9 步用 `curl http://127.0.0.1:8080/` 做健康检查，那一页进了 120 秒整页缓存，渲染时把内网 Host 一起冻进了 HTML。现改为 `settings.SITE_BASE_URL`（默认 `https://glowisd.cn`，可用 `GLOWISD_SITE_BASE_URL` 覆盖）
+- **测试**：113 条全绿
+
 ## V0.16.0（2026-12-11）
 
 - **三语独立 URL（P0，SEO 根因修复）**：改动前语言靠 cookie / `Accept-Language` 协商，同一 URL 返回三种内容；Googlebot 不带该请求头 → 只抓到英文版，**中文与阿语内容在搜索结果里等于不存在**。现在 `/` 中文、`/en/` 英文、`/ar/` 阿语，各自 canonical 指向自己；`/en/`、`/ar/` 出现在 sitemap 与导航里

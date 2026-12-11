@@ -14,7 +14,7 @@
   <meta property="og:title" content="{{ seo_title }}">
   <meta property="og:description" content="{{ seo_desc }}">
   <meta property="og:url" content="{{ canonical_url }}">
-  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo.png' %}">
+  <meta property="og:image" content="{{ site_base_url }}{% static 'img/logo.png' %}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16.png' %}?v={{ site_version }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}?v={{ site_version }}">
@@ -28,7 +28,7 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "{{ site_settings.company_name_en|default:"CZ Glowisd Science And Technology Co.,Ltd" }}",
-    "url": "{{ request.scheme }}://{{ request.get_host }}",
+    "url": "{{ site_base_url }}",
     "description": "Technology enterprise specializing in construction machinery electronic control systems, cables and mechanical components"
   }
   </script>

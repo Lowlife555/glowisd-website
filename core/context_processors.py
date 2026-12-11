@@ -102,6 +102,7 @@ def seo(request):
         'hreflang_links': links,
         'x_default_url': x_default,
         'canonical_url': canonical_url(request),
+        'site_base_url': settings.SITE_BASE_URL,
         'og_locale': {'zh': 'zh_CN', 'en': 'en_US', 'ar': 'ar_SA'}[lang],
     })
     return ctx

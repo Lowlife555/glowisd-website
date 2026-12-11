@@ -11,12 +11,12 @@ class LanguageUrlTests(TestCase):
     def test_default_language_is_chinese(self):
         html = self.client.get('/').content.decode('utf-8')
         self.assertIn('<html lang="zh"', html)
-        self.assertIn('rel="canonical" href="http://testserver/"', html)
+        self.assertIn('rel="canonical" href="https://glowisd.cn/"', html)
 
     def test_english_prefix(self):
         html = self.client.get('/en/').content.decode('utf-8')
         self.assertIn('<html lang="en"', html)
-        self.assertIn('rel="canonical" href="http://testserver/en/"', html)
+        self.assertIn('rel="canonical" href="https://glowisd.cn/en/"', html)
 
     def test_arabic_prefix_is_rtl(self):
         html = self.client.get('/ar/').content.decode('utf-8')
@@ -26,10 +26,10 @@ class LanguageUrlTests(TestCase):
     def test_hreflang_points_to_all_three(self):
         html = self.client.get('/en/factory/').content.decode('utf-8')
         for expected in (
-            '<link rel="alternate" hreflang="zh-Hans" href="http://testserver/factory/">',
-            '<link rel="alternate" hreflang="en" href="http://testserver/en/factory/">',
-            '<link rel="alternate" hreflang="ar" href="http://testserver/ar/factory/">',
-            '<link rel="alternate" hreflang="x-default" href="http://testserver/factory/">',
+            '<link rel="alternate" hreflang="zh-Hans" href="https://glowisd.cn/factory/">',
+            '<link rel="alternate" hreflang="en" href="https://glowisd.cn/en/factory/">',
+            '<link rel="alternate" hreflang="ar" href="https://glowisd.cn/ar/factory/">',
+            '<link rel="alternate" hreflang="x-default" href="https://glowisd.cn/factory/">',
         ):
             self.assertIn(expected, html)
 
@@ -60,8 +60,8 @@ class LanguageUrlTests(TestCase):
         self.assertGreater(urls, 0)
         # 每个 <url> 带 4 条 alternate（三语 + x-default）
         self.assertEqual(links, urls * 4)
-        self.assertIn('<loc>http://testserver/en/</loc>', body)
-        self.assertIn('<loc>http://testserver/ar/</loc>', body)
+        self.assertIn('<loc>https://glowisd.cn/en/</loc>', body)
+        self.assertIn('<loc>https://glowisd.cn/ar/</loc>', body)
 
     def test_legacy_pages_do_not_render_three_languages_on_one_url(self):
         """同一条前缀 URL 只能有一种语言（防止语言协商悄悄回归）。"""
@@ -70,3 +70,4 @@ class LanguageUrlTests(TestCase):
         self.assertIn('<html lang="zh"', zh)
         self.assertNotIn('<html lang="en"', zh)
         self.assertIn('<html lang="en"', en)
+

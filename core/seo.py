@@ -147,6 +147,8 @@ def page_seo(request, lang, page, product=None):
 
 def language_links(request, lang):
     """同一页面的三语地址（hreflang 用），基于当前路径去掉语言前缀后重建。"""
+    from django.conf import settings
+
     path = request.path
     for prefix in ('/en', '/ar'):
         if path == prefix:
@@ -156,18 +158,20 @@ def language_links(request, lang):
             path = path[len(prefix):]
             break
 
-    base = request.build_absolute_uri('/')
+    base = settings.SITE_BASE_URL.rstrip('/')
     links = []
     for code in LANGS:
         links.append({
             'code': code,
             'hreflang': HREFLANG[code],
-            'url': base.rstrip('/') + PREFIX[code] + path,
+            'url': base + PREFIX[code] + path,
         })
     x_default = next(l['url'] for l in links if l['code'] == 'zh')
     return links, x_default
 
 
 def canonical_url(request):
-    """去掉查询串的规范地址（?utm=…、?ok=1 之类不该进 canonical）。"""
-    return request.build_absolute_uri(request.path)
+    """规范地址：归一到 SITE_BASE_URL（不看 Host，避免缓存/健康检查污染），去掉查询串。"""
+    from django.conf import settings
+
+    return settings.SITE_BASE_URL.rstrip('/') + request.path
