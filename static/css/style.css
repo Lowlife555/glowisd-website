@@ -149,6 +149,10 @@ button { background: none; border: none; cursor: pointer; padding: 0; }
   z-index: 100;
   background: rgba(246,243,238,.97);
   border-bottom: 1px solid var(--line);
+  /* 半透明吸顶条 + 无模糊时，滚动中的标题会从导航条底下透出来（1440 实测可见）。
+     加毛玻璃把 6% 的透明做成有意为之的效果，同时保证导航文字可读。 */
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
 }
 .header-inner {
   display: flex;

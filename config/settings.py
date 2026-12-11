@@ -40,7 +40,7 @@ _load_dotenv(BASE_DIR / '.env')
 
 # 站点版本：cache busting 用（静态/媒体资源 URL 加 ?v=<版本>，升版本后全设备立即可见）
 # 版本规则见 glowisd-versioning skill；每次升版本必须同步此常量。
-SITE_VERSION = '0.16.1'
+SITE_VERSION = '0.16.2'
 
 # 站点对外地址：canonical / hreflang / og:url / sitemap 一律用它，**不用 request.get_host()**。
 # 原因：整页缓存会把「渲染时的 Host」一起缓存下来 —— 部署脚本用
@@ -324,4 +324,5 @@ SIMPLEUI_CONFIG = {
         },
     ],
 }
+
 

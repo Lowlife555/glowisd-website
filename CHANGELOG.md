@@ -2,6 +2,10 @@
 
 Glowisd 官网版本历史（V0.1.0–V0.16.0，按日期倒序）。版本规则：`Va.b.c` 十进制递增（a=重构、b=新功能、c=修复），每次需求变更或修复必升版本。
 
+## V0.16.2（2026-12-11）
+
+- **修复：吸顶导航条半透明无模糊，滚动时正文从导航条下透出**（agent Chrome 1440×900 实测：`.site-header` 计算样式 `rgba(247,245,241,0.94)` + `backdrop-filter: none`，滚到产品线区段时「Shop by Product Line」标题与导航菜单文字叠在一起）。加 `backdrop-filter: blur(10px) saturate(1.15)`（含 `-webkit-` 前缀，兼容 iOS Safari），保留磨砂玻璃观感，导航文字保持可读
+
 ## V0.16.1（2026-12-11）
 
 - **修复：canonical/hreflang/og:url/sitemap 不再取 `request.get_host()`**。V0.16.0 上线后实测首页 canonical 变成 `http://127.0.0.1:8080/` —— 部署脚本第 9 步用 `curl http://127.0.0.1:8080/` 做健康检查，那一页进了 120 秒整页缓存，渲染时把内网 Host 一起冻进了 HTML。现改为 `settings.SITE_BASE_URL`（默认 `https://glowisd.cn`，可用 `GLOWISD_SITE_BASE_URL` 覆盖）
