@@ -1,0 +1,722 @@
+[
+  {
+    "viewport": "desktop",
+    "lang": "zh",
+    "page": "/",
+    "dom": {
+      "url": "/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "Glowisd — 摊铺机传感器与配件制造",
+      "bodyChars": 1807
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "zh",
+    "page": "/products/",
+    "dom": {
+      "url": "/products/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "产品中心 — Glowisd",
+      "bodyChars": 1995
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "zh",
+    "page": "/products/674/",
+    "dom": {
+      "url": "/products/674/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "传感器支架 — Glowisd",
+      "bodyChars": 705
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "zh",
+    "page": "/factory/",
+    "dom": {
+      "url": "/factory/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "工厂介绍 — Glowisd",
+      "bodyChars": 1196
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "zh",
+    "page": "/custom/",
+    "dom": {
+      "url": "/custom/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "定制服务 — Glowisd",
+      "bodyChars": 854
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "zh",
+    "page": "/contact/",
+    "dom": {
+      "url": "/contact/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "联系我们 — Glowisd",
+      "bodyChars": 565
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "en",
+    "page": "/",
+    "dom": {
+      "url": "/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "Glowisd — Paving Machine Sensors & Accessories",
+      "bodyChars": 3674
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "en",
+    "page": "/products/",
+    "dom": {
+      "url": "/products/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "Products — Glowisd",
+      "bodyChars": 3098
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "en",
+    "page": "/products/674/",
+    "dom": {
+      "url": "/products/674/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "Sensor Bracket — Glowisd",
+      "bodyChars": 1299
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "en",
+    "page": "/factory/",
+    "dom": {
+      "url": "/factory/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "Our Factory — Glowisd",
+      "bodyChars": 2986
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "en",
+    "page": "/custom/",
+    "dom": {
+      "url": "/custom/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "Customization & OEM/ODM — Glowisd",
+      "bodyChars": 1936
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "en",
+    "page": "/contact/",
+    "dom": {
+      "url": "/contact/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "Contact & Inquiry — Glowisd",
+      "bodyChars": 1119
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "ar",
+    "page": "/",
+    "dom": {
+      "url": "/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "Glowisd — مستشعرات وملحقات آلات رصف الطرق",
+      "bodyChars": 3531
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "ar",
+    "page": "/products/",
+    "dom": {
+      "url": "/products/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "المنتجات — Glowisd",
+      "bodyChars": 3274
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "ar",
+    "page": "/products/674/",
+    "dom": {
+      "url": "/products/674/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "حامل المستشعر — Glowisd",
+      "bodyChars": 1292
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "ar",
+    "page": "/factory/",
+    "dom": {
+      "url": "/factory/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "تعريف بالمصنع — Glowisd",
+      "bodyChars": 2826
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "ar",
+    "page": "/custom/",
+    "dom": {
+      "url": "/custom/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "خدمات التخصيص و OEM / ODM — Glowisd",
+      "bodyChars": 1817
+    },
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "lang": "ar",
+    "page": "/contact/",
+    "dom": {
+      "url": "/contact/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "flex",
+      "overflow": -15,
+      "title": "اتصل بنا وطلب عرض السعر — Glowisd",
+      "bodyChars": 1159
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "zh",
+    "page": "/",
+    "dom": {
+      "url": "/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "Glowisd — 摊铺机传感器与配件制造",
+      "bodyChars": 1782
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "zh",
+    "page": "/products/",
+    "dom": {
+      "url": "/products/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "产品中心 — Glowisd",
+      "bodyChars": 1970
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "zh",
+    "page": "/products/674/",
+    "dom": {
+      "url": "/products/674/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "传感器支架 — Glowisd",
+      "bodyChars": 700
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "zh",
+    "page": "/factory/",
+    "dom": {
+      "url": "/factory/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "工厂介绍 — Glowisd",
+      "bodyChars": 1171
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "zh",
+    "page": "/custom/",
+    "dom": {
+      "url": "/custom/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "定制服务 — Glowisd",
+      "bodyChars": 829
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "zh",
+    "page": "/contact/",
+    "dom": {
+      "url": "/contact/",
+      "lang": "zh",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "联系我们 — Glowisd",
+      "bodyChars": 540
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "en",
+    "page": "/",
+    "dom": {
+      "url": "/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "Glowisd — Paving Machine Sensors & Accessories",
+      "bodyChars": 3627
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "en",
+    "page": "/products/",
+    "dom": {
+      "url": "/products/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "Products — Glowisd",
+      "bodyChars": 3051
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "en",
+    "page": "/products/674/",
+    "dom": {
+      "url": "/products/674/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "Sensor Bracket — Glowisd",
+      "bodyChars": 1293
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "en",
+    "page": "/factory/",
+    "dom": {
+      "url": "/factory/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "Our Factory — Glowisd",
+      "bodyChars": 2939
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "en",
+    "page": "/custom/",
+    "dom": {
+      "url": "/custom/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "Customization & OEM/ODM — Glowisd",
+      "bodyChars": 1889
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "en",
+    "page": "/contact/",
+    "dom": {
+      "url": "/contact/",
+      "lang": "en",
+      "rtl": false,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "Contact & Inquiry — Glowisd",
+      "bodyChars": 1072
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "ar",
+    "page": "/",
+    "dom": {
+      "url": "/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "Glowisd — مستشعرات وملحقات آلات رصف الطرق",
+      "bodyChars": 3479
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "ar",
+    "page": "/products/",
+    "dom": {
+      "url": "/products/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "المنتجات — Glowisd",
+      "bodyChars": 3222
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "ar",
+    "page": "/products/674/",
+    "dom": {
+      "url": "/products/674/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "حامل المستشعر — Glowisd",
+      "bodyChars": 1278
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "ar",
+    "page": "/factory/",
+    "dom": {
+      "url": "/factory/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "تعريف بالمصنع — Glowisd",
+      "bodyChars": 2774
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "ar",
+    "page": "/custom/",
+    "dom": {
+      "url": "/custom/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "خدمات التخصيص و OEM / ODM — Glowisd",
+      "bodyChars": 1765
+    },
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "lang": "ar",
+    "page": "/contact/",
+    "dom": {
+      "url": "/contact/",
+      "lang": "ar",
+      "rtl": true,
+      "header": true,
+      "footer": true,
+      "switcherButtons": 6,
+      "modal": false,
+      "hamburger": true,
+      "headerLangDisplay": "none",
+      "overflow": 0,
+      "title": "اتصل بنا وطلب عرض السعر — Glowisd",
+      "bodyChars": 1107
+    },
+    "errors": []
+  }
+]

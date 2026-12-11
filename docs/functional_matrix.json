@@ -1,0 +1,512 @@
+{
+  "public": [
+    {
+      "lang": "zh",
+      "url": "/",
+      "status": 200,
+      "bytes": 54088,
+      "html_lang": "zh",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "ar_text": false,
+      "zh_text": true,
+      "en_text": false
+    },
+    {
+      "lang": "zh",
+      "url": "/products/",
+      "status": 200,
+      "bytes": 38882,
+      "html_lang": "zh",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "category_cards": 0
+    },
+    {
+      "lang": "zh",
+      "url": "/factory/",
+      "status": 200,
+      "bytes": 18902,
+      "html_lang": "zh",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "process_steps": 2
+    },
+    {
+      "lang": "zh",
+      "url": "/custom/",
+      "status": 200,
+      "bytes": 15108,
+      "html_lang": "zh",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "zh",
+      "url": "/contact/",
+      "status": 200,
+      "bytes": 17939,
+      "html_lang": "zh",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "zh",
+      "url": "/sitemap.xml",
+      "status": 200,
+      "bytes": 25769
+    },
+    {
+      "lang": "zh",
+      "url": "/robots.txt",
+      "status": 200,
+      "bytes": 62
+    },
+    {
+      "lang": "zh",
+      "url": "/products/1/",
+      "status": 200,
+      "bytes": 15832,
+      "html_lang": "zh",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "zh",
+      "url": "/pay/1/",
+      "status": 302,
+      "bytes": 0
+    },
+    {
+      "lang": "en",
+      "url": "/",
+      "status": 200,
+      "bytes": 53730,
+      "html_lang": "en",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "ar_text": false,
+      "zh_text": false,
+      "en_text": true
+    },
+    {
+      "lang": "en",
+      "url": "/products/",
+      "status": 200,
+      "bytes": 38873,
+      "html_lang": "en",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "category_cards": 0
+    },
+    {
+      "lang": "en",
+      "url": "/factory/",
+      "status": 200,
+      "bytes": 19316,
+      "html_lang": "en",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "process_steps": 1
+    },
+    {
+      "lang": "en",
+      "url": "/custom/",
+      "status": 200,
+      "bytes": 15443,
+      "html_lang": "en",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "en",
+      "url": "/contact/",
+      "status": 200,
+      "bytes": 18066,
+      "html_lang": "en",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "en",
+      "url": "/sitemap.xml",
+      "status": 200,
+      "bytes": 25769
+    },
+    {
+      "lang": "en",
+      "url": "/robots.txt",
+      "status": 200,
+      "bytes": 62
+    },
+    {
+      "lang": "en",
+      "url": "/products/1/",
+      "status": 200,
+      "bytes": 15983,
+      "html_lang": "en",
+      "dir_rtl": false,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "en",
+      "url": "/pay/1/",
+      "status": 302,
+      "bytes": 0
+    },
+    {
+      "lang": "ar",
+      "url": "/",
+      "status": 200,
+      "bytes": 57708,
+      "html_lang": "ar",
+      "dir_rtl": true,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "ar_text": true,
+      "zh_text": false,
+      "en_text": false
+    },
+    {
+      "lang": "ar",
+      "url": "/products/",
+      "status": 200,
+      "bytes": 41242,
+      "html_lang": "ar",
+      "dir_rtl": true,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "category_cards": 0
+    },
+    {
+      "lang": "ar",
+      "url": "/factory/",
+      "status": 200,
+      "bytes": 21534,
+      "html_lang": "ar",
+      "dir_rtl": true,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false,
+      "process_steps": 1
+    },
+    {
+      "lang": "ar",
+      "url": "/custom/",
+      "status": 200,
+      "bytes": 16865,
+      "html_lang": "ar",
+      "dir_rtl": true,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "ar",
+      "url": "/contact/",
+      "status": 200,
+      "bytes": 19209,
+      "html_lang": "ar",
+      "dir_rtl": true,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "ar",
+      "url": "/sitemap.xml",
+      "status": 200,
+      "bytes": 25769
+    },
+    {
+      "lang": "ar",
+      "url": "/robots.txt",
+      "status": 200,
+      "bytes": 62
+    },
+    {
+      "lang": "ar",
+      "url": "/products/1/",
+      "status": 200,
+      "bytes": 16962,
+      "html_lang": "ar",
+      "dir_rtl": true,
+      "has_header": true,
+      "has_footer": true,
+      "has_lang_switcher": true,
+      "has_modal_when_cookie": false
+    },
+    {
+      "lang": "ar",
+      "url": "/pay/1/",
+      "status": 302,
+      "bytes": 0
+    },
+    {
+      "lang": null,
+      "url": "/",
+      "status": 200,
+      "bytes": 55007,
+      "first_visit_modal": true
+    },
+    {
+      "lang": null,
+      "url": "/products/",
+      "status": 200,
+      "bytes": 40150,
+      "first_visit_modal": true
+    },
+    {
+      "lang": null,
+      "url": "/factory/",
+      "status": 200,
+      "bytes": 20593,
+      "first_visit_modal": true
+    },
+    {
+      "lang": null,
+      "url": "/custom/",
+      "status": 200,
+      "bytes": 16720,
+      "first_visit_modal": true
+    },
+    {
+      "lang": null,
+      "url": "/contact/",
+      "status": 200,
+      "bytes": 19343,
+      "first_visit_modal": true
+    }
+  ],
+  "static": [
+    {
+      "asset": "css/style.css",
+      "found": true
+    },
+    {
+      "asset": "css/pay.css",
+      "found": true
+    },
+    {
+      "asset": "js/app.js",
+      "found": true
+    },
+    {
+      "asset": "vendor/vue.global.prod.js",
+      "found": true
+    },
+    {
+      "asset": "img/logo.png",
+      "found": true
+    },
+    {
+      "asset": "img/favicon-16.png",
+      "found": true
+    },
+    {
+      "asset": "img/favicon-32.png",
+      "found": true
+    },
+    {
+      "asset": "img/favicon-48.png",
+      "found": true
+    },
+    {
+      "asset": "img/favicon-192.png",
+      "found": true
+    },
+    {
+      "asset": "img/favicon-512.png",
+      "found": true
+    }
+  ],
+  "admin": [
+    {
+      "url": "/admin/",
+      "status": 200,
+      "final_url": "/admin/",
+      "bytes": 28204
+    },
+    {
+      "url": "/admin/core/siteimage/",
+      "status": 200,
+      "final_url": "/admin/core/siteimage/",
+      "bytes": 29325
+    },
+    {
+      "url": "/admin/core/heroslide/",
+      "status": 200,
+      "final_url": "/admin/core/heroslide/",
+      "bytes": 37134
+    },
+    {
+      "url": "/admin/core/loginrecord/",
+      "status": 200,
+      "final_url": "/admin/core/loginrecord/",
+      "bytes": 71842
+    },
+    {
+      "url": "/admin/products/product/",
+      "status": 200,
+      "final_url": "/admin/products/product/",
+      "bytes": 83691
+    },
+    {
+      "url": "/admin/products/category/",
+      "status": 200,
+      "final_url": "/admin/products/category/",
+      "bytes": 42407
+    },
+    {
+      "url": "/admin/payments/order/",
+      "status": 200,
+      "final_url": "/admin/payments/order/",
+      "bytes": 41555
+    },
+    {
+      "url": "/admin/payments/bankaccount/",
+      "status": 200,
+      "final_url": "/admin/payments/bankaccount/",
+      "bytes": 34790
+    },
+    {
+      "url": "/admin/auth/user/",
+      "status": 200,
+      "final_url": "/admin/auth/user/",
+      "bytes": 39083
+    },
+    {
+      "url": "/admin/admin/logentry/",
+      "status": 200,
+      "final_url": "/admin/admin/logentry/",
+      "bytes": 52630
+    },
+    {
+      "url": "/admin/core/sitesettings/",
+      "status": 200,
+      "final_url": "/admin/core/sitesettings/1/change/",
+      "bytes": 27258,
+      "redirected": true
+    },
+    {
+      "url": "/admin/payments/paymentsettings/",
+      "status": 200,
+      "final_url": "/admin/payments/paymentsettings/1/change/",
+      "bytes": 18100,
+      "redirected": true
+    },
+    {
+      "url": "/admin/products/product/1/change/",
+      "status": 200,
+      "bytes": 23694,
+      "has_form": true
+    }
+  ],
+  "writes": [
+    {
+      "action": "contact POST",
+      "status": 200,
+      "json": {
+        "ok": true
+      },
+      "messages_during_tx": 2
+    },
+    {
+      "action": "admin add category",
+      "status": 200,
+      "created": true,
+      "category_id": 12
+    },
+    {
+      "action": "admin edit category",
+      "status": 200,
+      "renamed": true
+    },
+    {
+      "action": "admin delete category",
+      "status": 200,
+      "gone": true
+    },
+    {
+      "action": "checkout page with price",
+      "status": 200,
+      "has_form": true
+    },
+    {
+      "action": "checkout POST bank transfer",
+      "status": 302,
+      "redirect": "/pay/success/GW20261211-SW82X7/",
+      "orders_now": 1
+    }
+  ],
+  "counts_before": {
+    "products": 182,
+    "categories": 10,
+    "contact_messages": 1,
+    "orders": 0,
+    "site_settings": 1,
+    "site_images": 5,
+    "users": 3,
+    "admin_profiles": 2,
+    "log_entries": 10,
+    "sessions": 162
+  },
+  "counts_after": {
+    "products": 182,
+    "categories": 10,
+    "contact_messages": 1,
+    "orders": 0,
+    "site_settings": 1,
+    "site_images": 5,
+    "users": 3,
+    "admin_profiles": 2,
+    "log_entries": 10,
+    "sessions": 162
+  },
+  "db_unchanged": true,
+  "generated_at": "2026-12-11T10:50:18",
+  "django_checks": []
+}

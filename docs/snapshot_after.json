@@ -1,0 +1,563 @@
+{
+  "db": {
+    "sha256": "82b2b8c3515576fb78e3fbab6135bb6405a82b0d24409b9bc9172d10c574cac7",
+    "bytes": 438272,
+    "tables": {
+      "admin.LogEntry": 10,
+      "auth.Permission": 68,
+      "auth.Group": 0,
+      "auth.User": 3,
+      "contenttypes.ContentType": 17,
+      "sessions.Session": 162,
+      "core.HeroSlide": 6,
+      "core.SiteImage": 5,
+      "core.LoginRecord": 109,
+      "core.SiteSettings": 1,
+      "products.Category": 10,
+      "products.Product": 182,
+      "products.ContactMessage": 1,
+      "payments.Order": 0,
+      "payments.PaymentSettings": 1,
+      "payments.BankAccount": 0,
+      "accounts.AdminProfile": 2
+    }
+  },
+  "migrations": [
+    "accounts.0001_initial",
+    "admin.0001_initial",
+    "admin.0002_logentry_remove_auto_add",
+    "admin.0003_logentry_add_action_flag_choices",
+    "auth.0001_initial",
+    "auth.0002_alter_permission_name_max_length",
+    "auth.0003_alter_user_email_max_length",
+    "auth.0004_alter_user_username_opts",
+    "auth.0005_alter_user_last_login_null",
+    "auth.0006_require_contenttypes_0002",
+    "auth.0007_alter_validators_add_error_messages",
+    "auth.0008_alter_user_username_max_length",
+    "auth.0009_alter_user_last_name_max_length",
+    "auth.0010_alter_group_name_max_length",
+    "auth.0011_update_proxy_permissions",
+    "auth.0012_alter_user_first_name_max_length",
+    "contenttypes.0001_initial",
+    "contenttypes.0002_remove_content_type_name",
+    "core.0001_initial",
+    "core.0002_loginrecord",
+    "core.0003_loginrecord_browser_loginrecord_device_type_and_more",
+    "core.0004_loginrecord_fail_reason_loginrecord_success_and_more",
+    "core.0005_sitesettings",
+    "core.0006_sitesettings_watermark_enabled_and_more",
+    "core.0007_sitesettings_watermark_margin_and_more",
+    "core.0008_alter_sitesettings_watermark_position",
+    "core.0009_sitesettings_watermark_top_left",
+    "core.0010_loginrecord_is_proxy",
+    "core.0011_siteimage",
+    "core.0012_seed_site_images",
+    "core.0013_sitesettings_payment_note_en_and_more",
+    "core.0014_heroslide_title_ar_sitesettings_about_ar_and_more",
+    "core.0015_siteimage_caption_ar",
+    "payments.0001_initial",
+    "payments.0002_paymentsettings_alter_order_method_bankaccount",
+    "payments.0003_paymentsettings_show_prices",
+    "products.0001_initial",
+    "products.0002_contactmessage_inquired_product_and_more",
+    "products.0003_product_is_watermarked",
+    "products.0004_product_currency_product_payment_link_product_price",
+    "products.0005_category_cover_image_category_name_ar_and_more",
+    "sessions.0001_initial"
+  ],
+  "urls": [
+    {
+      "name": "admin_log_export_csv",
+      "pattern": "admin/admin/logentry/export-csv/"
+    },
+    {
+      "name": "admin_logentry_add",
+      "pattern": "admin/admin/logentry/add/"
+    },
+    {
+      "name": "admin_logentry_change",
+      "pattern": "admin/admin/logentry/<path:object_id>/change/"
+    },
+    {
+      "name": "admin_logentry_changelist",
+      "pattern": "admin/admin/logentry/"
+    },
+    {
+      "name": "admin_logentry_delete",
+      "pattern": "admin/admin/logentry/<path:object_id>/delete/"
+    },
+    {
+      "name": "admin_logentry_history",
+      "pattern": "admin/admin/logentry/<path:object_id>/history/"
+    },
+    {
+      "name": "app_list",
+      "pattern": "admin/^(?P<app_label>core|admin|products|payments|auth)/$"
+    },
+    {
+      "name": "auth_user_add",
+      "pattern": "admin/auth/user/add/"
+    },
+    {
+      "name": "auth_user_change",
+      "pattern": "admin/auth/user/<path:object_id>/change/"
+    },
+    {
+      "name": "auth_user_changelist",
+      "pattern": "admin/auth/user/"
+    },
+    {
+      "name": "auth_user_delete",
+      "pattern": "admin/auth/user/<path:object_id>/delete/"
+    },
+    {
+      "name": "auth_user_history",
+      "pattern": "admin/auth/user/<path:object_id>/history/"
+    },
+    {
+      "name": "auth_user_password_change",
+      "pattern": "admin/auth/user/<id>/password/"
+    },
+    {
+      "name": "autocomplete",
+      "pattern": "admin/autocomplete/"
+    },
+    {
+      "name": "contact",
+      "pattern": "contact/"
+    },
+    {
+      "name": "core_heroslide_add",
+      "pattern": "admin/core/heroslide/add/"
+    },
+    {
+      "name": "core_heroslide_change",
+      "pattern": "admin/core/heroslide/<path:object_id>/change/"
+    },
+    {
+      "name": "core_heroslide_changelist",
+      "pattern": "admin/core/heroslide/"
+    },
+    {
+      "name": "core_heroslide_delete",
+      "pattern": "admin/core/heroslide/<path:object_id>/delete/"
+    },
+    {
+      "name": "core_heroslide_history",
+      "pattern": "admin/core/heroslide/<path:object_id>/history/"
+    },
+    {
+      "name": "core_loginrecord_add",
+      "pattern": "admin/core/loginrecord/add/"
+    },
+    {
+      "name": "core_loginrecord_change",
+      "pattern": "admin/core/loginrecord/<path:object_id>/change/"
+    },
+    {
+      "name": "core_loginrecord_changelist",
+      "pattern": "admin/core/loginrecord/"
+    },
+    {
+      "name": "core_loginrecord_delete",
+      "pattern": "admin/core/loginrecord/<path:object_id>/delete/"
+    },
+    {
+      "name": "core_loginrecord_history",
+      "pattern": "admin/core/loginrecord/<path:object_id>/history/"
+    },
+    {
+      "name": "core_siteimage_add",
+      "pattern": "admin/core/siteimage/add/"
+    },
+    {
+      "name": "core_siteimage_change",
+      "pattern": "admin/core/siteimage/<path:object_id>/change/"
+    },
+    {
+      "name": "core_siteimage_changelist",
+      "pattern": "admin/core/siteimage/"
+    },
+    {
+      "name": "core_siteimage_delete",
+      "pattern": "admin/core/siteimage/<path:object_id>/delete/"
+    },
+    {
+      "name": "core_siteimage_history",
+      "pattern": "admin/core/siteimage/<path:object_id>/history/"
+    },
+    {
+      "name": "core_sitesettings_add",
+      "pattern": "admin/core/sitesettings/add/"
+    },
+    {
+      "name": "core_sitesettings_change",
+      "pattern": "admin/core/sitesettings/<path:object_id>/change/"
+    },
+    {
+      "name": "core_sitesettings_changelist",
+      "pattern": "admin/core/sitesettings/"
+    },
+    {
+      "name": "core_sitesettings_delete",
+      "pattern": "admin/core/sitesettings/<path:object_id>/delete/"
+    },
+    {
+      "name": "core_sitesettings_history",
+      "pattern": "admin/core/sitesettings/<path:object_id>/history/"
+    },
+    {
+      "name": "custom",
+      "pattern": "custom/"
+    },
+    {
+      "name": "django.contrib.sitemaps.views.sitemap",
+      "pattern": "sitemap.xml"
+    },
+    {
+      "name": "factory",
+      "pattern": "factory/"
+    },
+    {
+      "name": "home",
+      "pattern": ""
+    },
+    {
+      "name": "index",
+      "pattern": "admin/"
+    },
+    {
+      "name": "jsi18n",
+      "pattern": "admin/jsi18n/"
+    },
+    {
+      "name": "login",
+      "pattern": "admin/login/"
+    },
+    {
+      "name": "logout",
+      "pattern": "admin/logout/"
+    },
+    {
+      "name": "password_change",
+      "pattern": "admin/password_change/"
+    },
+    {
+      "name": "password_change_done",
+      "pattern": "admin/password_change/done/"
+    },
+    {
+      "name": "payment_cancel",
+      "pattern": "pay/cancel/<str:order_no>/"
+    },
+    {
+      "name": "payment_start",
+      "pattern": "pay/<int:pk>/"
+    },
+    {
+      "name": "payment_success",
+      "pattern": "pay/success/<str:order_no>/"
+    },
+    {
+      "name": "payments_bankaccount_add",
+      "pattern": "admin/payments/bankaccount/add/"
+    },
+    {
+      "name": "payments_bankaccount_change",
+      "pattern": "admin/payments/bankaccount/<path:object_id>/change/"
+    },
+    {
+      "name": "payments_bankaccount_changelist",
+      "pattern": "admin/payments/bankaccount/"
+    },
+    {
+      "name": "payments_bankaccount_delete",
+      "pattern": "admin/payments/bankaccount/<path:object_id>/delete/"
+    },
+    {
+      "name": "payments_bankaccount_history",
+      "pattern": "admin/payments/bankaccount/<path:object_id>/history/"
+    },
+    {
+      "name": "payments_order_add",
+      "pattern": "admin/payments/order/add/"
+    },
+    {
+      "name": "payments_order_change",
+      "pattern": "admin/payments/order/<path:object_id>/change/"
+    },
+    {
+      "name": "payments_order_changelist",
+      "pattern": "admin/payments/order/"
+    },
+    {
+      "name": "payments_order_delete",
+      "pattern": "admin/payments/order/<path:object_id>/delete/"
+    },
+    {
+      "name": "payments_order_history",
+      "pattern": "admin/payments/order/<path:object_id>/history/"
+    },
+    {
+      "name": "payments_paymentsettings_add",
+      "pattern": "admin/payments/paymentsettings/add/"
+    },
+    {
+      "name": "payments_paymentsettings_change",
+      "pattern": "admin/payments/paymentsettings/<path:object_id>/change/"
+    },
+    {
+      "name": "payments_paymentsettings_changelist",
+      "pattern": "admin/payments/paymentsettings/"
+    },
+    {
+      "name": "payments_paymentsettings_delete",
+      "pattern": "admin/payments/paymentsettings/<path:object_id>/delete/"
+    },
+    {
+      "name": "payments_paymentsettings_history",
+      "pattern": "admin/payments/paymentsettings/<path:object_id>/history/"
+    },
+    {
+      "name": "payments_paymentsettings_probe",
+      "pattern": "admin/payments/paymentsettings/probe-stripe/"
+    },
+    {
+      "name": "product_detail",
+      "pattern": "products/<int:pk>/"
+    },
+    {
+      "name": "product_list",
+      "pattern": "products/"
+    },
+    {
+      "name": "products_category_add",
+      "pattern": "admin/products/category/add/"
+    },
+    {
+      "name": "products_category_change",
+      "pattern": "admin/products/category/<path:object_id>/change/"
+    },
+    {
+      "name": "products_category_changelist",
+      "pattern": "admin/products/category/"
+    },
+    {
+      "name": "products_category_delete",
+      "pattern": "admin/products/category/<path:object_id>/delete/"
+    },
+    {
+      "name": "products_category_history",
+      "pattern": "admin/products/category/<path:object_id>/history/"
+    },
+    {
+      "name": "products_contactmessage_add",
+      "pattern": "admin/products/contactmessage/add/"
+    },
+    {
+      "name": "products_contactmessage_change",
+      "pattern": "admin/products/contactmessage/<path:object_id>/change/"
+    },
+    {
+      "name": "products_contactmessage_changelist",
+      "pattern": "admin/products/contactmessage/"
+    },
+    {
+      "name": "products_contactmessage_delete",
+      "pattern": "admin/products/contactmessage/<path:object_id>/delete/"
+    },
+    {
+      "name": "products_contactmessage_history",
+      "pattern": "admin/products/contactmessage/<path:object_id>/history/"
+    },
+    {
+      "name": "products_product_add",
+      "pattern": "admin/products/product/add/"
+    },
+    {
+      "name": "products_product_change",
+      "pattern": "admin/products/product/<path:object_id>/change/"
+    },
+    {
+      "name": "products_product_changelist",
+      "pattern": "admin/products/product/"
+    },
+    {
+      "name": "products_product_data_quality",
+      "pattern": "admin/products/product/data-quality/"
+    },
+    {
+      "name": "products_product_delete",
+      "pattern": "admin/products/product/<path:object_id>/delete/"
+    },
+    {
+      "name": "products_product_history",
+      "pattern": "admin/products/product/<path:object_id>/history/"
+    },
+    {
+      "name": "products_product_translate_arabic",
+      "pattern": "admin/products/product/translate-arabic/"
+    },
+    {
+      "name": "robots",
+      "pattern": "robots.txt"
+    },
+    {
+      "name": "stripe_webhook",
+      "pattern": "pay/webhook/stripe/"
+    },
+    {
+      "name": "view_on_site",
+      "pattern": "admin/r/<path:content_type_id>/<path:object_id>/"
+    }
+  ],
+  "admin_registered": [
+    "BankAccount",
+    "Category",
+    "ContactMessage",
+    "HeroSlide",
+    "LogEntry",
+    "LoginRecord",
+    "Order",
+    "PaymentSettings",
+    "Product",
+    "SiteImage",
+    "SiteSettings",
+    "User"
+  ],
+  "media": {
+    "count": 771,
+    "first": "hero/hero1.jpg",
+    "first_sha256": "dca408dfb5887b2146654aab594676d388491cb8cab07d583fde33310bf1a678"
+  },
+  "templates": [
+    "admin/admin/logentry/change_list.html",
+    "admin/change_form.html",
+    "admin/index.html",
+    "base.html",
+    "core/contact.html",
+    "core/custom.html",
+    "core/factory.html",
+    "core/home.html",
+    "partials/lang_modal.html",
+    "payments/cancel.html",
+    "payments/pay.html",
+    "payments/success.html",
+    "products/_product_card.html",
+    "products/detail.html",
+    "products/list.html"
+  ],
+  "static_code": [
+    "css/pay.css",
+    "css/style.css",
+    "js/app.js"
+  ],
+  "python_modules": [
+    "accounts/__init__.py",
+    "accounts/admin.py",
+    "accounts/apps.py",
+    "accounts/management/__init__.py",
+    "accounts/management/commands/__init__.py",
+    "accounts/management/commands/convert_viewers_to_admin.py",
+    "accounts/management/commands/ensure_super_admin.py",
+    "accounts/migrations/0001_initial.py",
+    "accounts/migrations/__init__.py",
+    "accounts/models.py",
+    "accounts/utils.py",
+    "config/__init__.py",
+    "config/asgi.py",
+    "config/settings.py",
+    "config/urls.py",
+    "config/wsgi.py",
+    "core/__init__.py",
+    "core/admin.py",
+    "core/admin_log.py",
+    "core/apps.py",
+    "core/audit.py",
+    "core/context_processors.py",
+    "core/forms.py",
+    "core/management/commands/apply_arabic_map.py",
+    "core/management/commands/clear_site_cache.py",
+    "core/management/commands/enable_sqlite_wal.py",
+    "core/management/commands/purge_admin_log.py",
+    "core/management/commands/purge_login_records.py",
+    "core/middleware.py",
+    "core/migrations/0001_initial.py",
+    "core/migrations/0002_loginrecord.py",
+    "core/migrations/0003_loginrecord_browser_loginrecord_device_type_and_more.py",
+    "core/migrations/0004_loginrecord_fail_reason_loginrecord_success_and_more.py",
+    "core/migrations/0005_sitesettings.py",
+    "core/migrations/0006_sitesettings_watermark_enabled_and_more.py",
+    "core/migrations/0007_sitesettings_watermark_margin_and_more.py",
+    "core/migrations/0008_alter_sitesettings_watermark_position.py",
+    "core/migrations/0009_sitesettings_watermark_top_left.py",
+    "core/migrations/0010_loginrecord_is_proxy.py",
+    "core/migrations/0011_siteimage.py",
+    "core/migrations/0012_seed_site_images.py",
+    "core/migrations/0013_sitesettings_payment_note_en_and_more.py",
+    "core/migrations/0014_heroslide_title_ar_sitesettings_about_ar_and_more.py",
+    "core/migrations/0015_siteimage_caption_ar.py",
+    "core/migrations/0016_alter_siteimage_key.py",
+    "core/migrations/0017_seed_hero_image_slots.py",
+    "core/migrations/__init__.py",
+    "core/models.py",
+    "core/page_cache.py",
+    "core/signals.py",
+    "core/sitemaps.py",
+    "core/templatetags/__init__.py",
+    "core/templatetags/admin_stats.py",
+    "core/tests.py",
+    "core/translation.py",
+    "core/urls.py",
+    "core/views.py",
+    "deploy/seed_hero.py",
+    "manage.py",
+    "payments/__init__.py",
+    "payments/admin.py",
+    "payments/apps.py",
+    "payments/gateway.py",
+    "payments/migrations/0001_initial.py",
+    "payments/migrations/0002_paymentsettings_alter_order_method_bankaccount.py",
+    "payments/migrations/0003_paymentsettings_show_prices.py",
+    "payments/migrations/__init__.py",
+    "payments/models.py",
+    "payments/templatetags/__init__.py",
+    "payments/templatetags/pay_extras.py",
+    "payments/tests.py",
+    "payments/urls.py",
+    "payments/views.py",
+    "products/__init__.py",
+    "products/admin.py",
+    "products/apps.py",
+    "products/management/__init__.py",
+    "products/management/commands/__init__.py",
+    "products/management/commands/apply_watermark.py",
+    "products/management/commands/import_annotations.py",
+    "products/management/commands/import_pdf.py",
+    "products/management/commands/import_product_names.py",
+    "products/management/commands/seed_data.py",
+    "products/management/commands/watermark_all.py",
+    "products/migrations/0001_initial.py",
+    "products/migrations/0002_contactmessage_inquired_product_and_more.py",
+    "products/migrations/0003_product_is_watermarked.py",
+    "products/migrations/0004_product_currency_product_payment_link_product_price.py",
+    "products/migrations/0005_category_cover_image_category_name_ar_and_more.py",
+    "products/migrations/__init__.py",
+    "products/models.py",
+    "products/templatetags/__init__.py",
+    "products/templatetags/products_extras.py",
+    "products/urls.py",
+    "products/utils/__init__.py",
+    "products/utils/watermark.py",
+    "products/views.py",
+    "scripts/apply_to_main.py",
+    "scripts/archive/compress_images.py",
+    "scripts/archive/make_favicon.py",
+    "scripts/archive/recrop_final.py",
+    "scripts/diff_against_main.py",
+    "scripts/install_factory_photos.py",
+    "scripts/install_theme_images.py",
+    "scripts/make_webp.py"
+  ]
+}
