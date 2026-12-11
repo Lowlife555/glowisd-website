@@ -1,6 +1,6 @@
 /* =========================================================
    GLOWISD — front-end scripts
-   组件：语言切换（原生 JS）· 移动导航（原生 JS）· 询价表单（Vue 3）
+   组件：语言切换（原生 JS）· 首访语言弹窗（原生 JS）· 移动导航（原生 JS）· 询价表单（Vue 3）
    ========================================================= */
 
 /* ---- 0. 语言切换（原生实现，不依赖 Vue） ----
@@ -40,14 +40,14 @@
   });
 })();
 
+/* ---- 1. 首访语言弹窗 + 移动导航（原生实现，不依赖 Vue） ----
+   注意：这两段必须留在「不依赖 Vue」的 IIFE 里。V0.15.0 把 Vue 改成只在联系页加载后，
+   它们一度被圈在 `if (typeof Vue === 'undefined') return;` 之后，导致其它页首访访客
+   点弹窗无反应、手机端汉堡菜单打不开（V0.15.4 修复）。 */
 (function () {
   'use strict';
-  if (typeof Vue === 'undefined') return;
-  var createApp = Vue.createApp;
 
-  /* ---- 1. 语言切换：已改为原生 JS，见文件顶部「0. 语言切换」 ---- */
-
-  /* ---- 1b. 首次进入语言选择弹窗（仅首次：cookie lang_chosen 不存在时由后端渲染） ---- */
+  /* ---- 1a. 首次进入语言选择弹窗（仅首次：cookie lang_chosen 不存在时由后端渲染） ---- */
   var langModal = document.getElementById('lang-modal');
   if (langModal) {
     var chooseLang = function (l) {
@@ -68,8 +68,7 @@
     });
   }
 
-
-  /* ---- 2. 移动导航 Mobile nav toggle ---- */
+  /* ---- 1b. 移动导航 Mobile nav toggle ---- */
   var navToggle = document.getElementById('nav-toggle');
   var mobileNav = document.getElementById('mobile-nav');
   if (navToggle && mobileNav) {
@@ -78,15 +77,22 @@
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
+})();
 
-  /* ---- 3. 询价表单 Inquiry / contact form ---- */
+/* ---- 2. 询价表单（Vue 3，仅联系页加载） ----
+   唯一需要 Vue 的部分：Vue 缺失时（其它页面）直接跳过，不影响上面的原生逻辑。 */
+(function () {
+  'use strict';
+  if (typeof Vue === 'undefined') return;
+
+  /* ---- 2. 询价表单 Inquiry / contact form ---- */
   var contactEl = document.getElementById('contact-app');
   if (contactEl) {
     var qs = new URLSearchParams(window.location.search);
     var prefProduct = qs.get('product') || '';
     var prefCategory = qs.get('category') || '';
 
-    createApp({
+    Vue.createApp({
       data: function () {
         var cur = document.documentElement.getAttribute('lang') || contactEl.getAttribute('data-lang') || 'zh';
         var isAr = cur === 'ar';
